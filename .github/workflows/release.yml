@@ -1,8 +1,16 @@
-# Chỉ chạy khi đẩy tag phiên bản (vd: git tag v1.0.0 && git push origin v1.0.0) để tiết kiệm phút Actions.
+# Chỉ chạy khi đẩy tag v* hoặc bấm tay (Actions → release → Run workflow) để tiết kiệm phút Actions.
 name: release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Phiên bản, vd v1.0.0 (tag sẽ được tạo tự động)'
+        required: true
+        default: 'v1.0.0'
+env:
+  VERSION: ${{ inputs.version || github.ref_name }}
 permissions:
   contents: write
 jobs:
@@ -25,8 +33,9 @@ jobs:
       - name: Zip
         run: |
           cp README.md LICENSE out/FileTool-${{ matrix.rid }}/
-          cd out && zip -r ../FileTool-${{ github.ref_name }}-${{ matrix.rid }}.zip FileTool-${{ matrix.rid }}
+          cd out && zip -r ../FileTool-${{ env.VERSION }}-${{ matrix.rid }}.zip FileTool-${{ matrix.rid }}
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.VERSION }}
           files: FileTool-*.zip
           generate_release_notes: true
