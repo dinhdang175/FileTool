@@ -10,13 +10,14 @@ on:
         required: true
         default: 'v1.0.0'
 env:
-  VERSION: ${{ inputs.version || github.ref_name }}
+  RELEASE_TAG: ${{ inputs.version || github.ref_name }}
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         rid: [win-x64, osx-arm64, osx-x64, linux-x64]
     steps:
@@ -33,9 +34,9 @@ jobs:
       - name: Zip
         run: |
           cp README.md LICENSE out/FileTool-${{ matrix.rid }}/
-          cd out && zip -r ../FileTool-${{ env.VERSION }}-${{ matrix.rid }}.zip FileTool-${{ matrix.rid }}
+          cd out && zip -r ../FileTool-${{ env.RELEASE_TAG }}-${{ matrix.rid }}.zip FileTool-${{ matrix.rid }}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ env.VERSION }}
+          tag_name: ${{ env.RELEASE_TAG }}
           files: FileTool-*.zip
           generate_release_notes: true
