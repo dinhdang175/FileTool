@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:FileTool.App"
+        x:Class="FileTool.App.MainWindow"
+        Title="FileTool" Width="1080" Height="780" MinWidth="900" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <!-- Header -->
+    <Border DockPanel.Dock="Top" Background="#0B3C4A" Padding="16,10">
+      <DockPanel>
+        <ComboBox x:Name="LangBox" DockPanel.Dock="Right" Width="130" VerticalAlignment="Center" />
+        <TextBlock DockPanel.Dock="Right" Text="{l:T language}" Foreground="#BFD8DF" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBlock Text="FileTool" Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+          <TextBlock Text="{l:T about}" Foreground="#BFD8DF" FontSize="12" VerticalAlignment="Center" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <TabControl Margin="12">
+      <!-- ================= TAB 1: TRANSFER ================= -->
+      <TabItem Header="{l:T tab_transfer}">
+        <ScrollViewer>
+          <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" Margin="0,8,0,0">
+            <Border Classes="card" Grid.Column="0" Margin="0,0,6,10">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="step" Text="{l:T step1}" />
+                <TextBlock Classes="title" Text="{l:T src_folders}" />
+                <TextBox x:Name="TrSources" AcceptsReturn="True" Height="92" />
+                <Button Classes="link" x:Name="TrAddSrc" Content="{l:T add_folder}" HorizontalAlignment="Left" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <TextBlock Text="{l:T find}" VerticalAlignment="Center" />
+                  <ComboBox x:Name="TrTarget" Width="260" />
+                </StackPanel>
+                <CheckBox x:Name="TrRecursive" Content="{l:T recursive}" IsChecked="True" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card" Grid.Column="1" Margin="6,0,0,10">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="step" Text="{l:T step2}" />
+                <TextBlock Classes="title" Text="{l:T conditions}" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <TextBlock Text="{l:T match_name}" VerticalAlignment="Center" />
+                  <ComboBox x:Name="TrMode" Width="170" />
+                </StackPanel>
+                <StackPanel x:Name="TrIdPanel" Orientation="Horizontal" Spacing="10" IsVisible="False">
+                  <TextBlock Text="{l:T prefix}" VerticalAlignment="Center" />
+                  <TextBox x:Name="TrPrefix" Width="130" />
+                  <TextBlock Text="{l:T id_length}" VerticalAlignment="Center" />
+                  <NumericUpDown x:Name="TrIdLen" Width="110" Minimum="0" Maximum="200" Value="0" FormatString="0" />
+                </StackPanel>
+                <TextBlock Classes="muted" Text="{l:T names_list}" />
+                <TextBox x:Name="TrNames" AcceptsReturn="True" Height="70" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Button Classes="link" x:Name="TrLoadList" Content="{l:T load_file}" />
+                  <TextBlock x:Name="TrNamesCount" Classes="muted" VerticalAlignment="Center" />
+                </StackPanel>
+                <WrapPanel>
+                  <CheckBox x:Name="TrUseDate" Content="{l:T by_date}" />
+                  <ComboBox x:Name="TrDateField" Width="130" Margin="0,0,8,0" />
+                  <CalendarDatePicker x:Name="TrFrom" Width="130" Margin="0,0,8,0" />
+                  <TextBlock Text="–" VerticalAlignment="Center" Margin="0,0,8,0" />
+                  <CalendarDatePicker x:Name="TrTo" Width="130" />
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="step" Text="{l:T step3}" />
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+                  <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Classes="muted" Text="{l:T dest_folder}" />
+                    <DockPanel>
+                      <Button DockPanel.Dock="Right" x:Name="TrBrowseDest" Content="{l:T browse}" Margin="6,0,0,0" />
+                      <TextBox x:Name="TrDest" />
+                    </DockPanel>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Spacing="4">
+                    <TextBlock Classes="muted" Text="{l:T action}" />
+                    <ComboBox x:Name="TrAction" Width="140" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Spacing="4">
+                    <TextBlock Classes="muted" Text="{l:T duplicate}" />
+                    <ComboBox x:Name="TrDup" Width="140" />
+                  </StackPanel>
+                  <CheckBox Grid.Column="3" x:Name="TrKeepTree" Content="{l:T keep_tree}" IsChecked="True" VerticalAlignment="Bottom" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*">
+                  <Button Grid.Column="0" Classes="primary" x:Name="TrRun" Content="{l:T run}" HorizontalAlignment="Stretch" />
+                  <Button Grid.Column="1" Classes="danger" x:Name="TrStop" Content="{l:T stop}" HorizontalAlignment="Stretch" IsEnabled="False" />
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card" Grid.Row="2" Grid.ColumnSpan="2">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,*,*,*,*,*">
+                  <StackPanel Grid.Column="0"><TextBlock Classes="muted" Text="{l:T m_scanned}" /><TextBlock Classes="num" x:Name="MScanned" Text="0" /></StackPanel>
+                  <StackPanel Grid.Column="1"><TextBlock Classes="muted" Text="{l:T m_matched}" /><TextBlock Classes="num" x:Name="MMatched" Text="0" /></StackPanel>
+                  <StackPanel Grid.Column="2"><TextBlock Classes="muted" Text="{l:T m_done}" /><TextBlock Classes="num" x:Name="MDone" Text="0" /></StackPanel>
+                  <StackPanel Grid.Column="3"><TextBlock Classes="muted" Text="{l:T m_skipped}" /><TextBlock Classes="num" x:Name="MSkipped" Text="0" /></StackPanel>
+                  <StackPanel Grid.Column="4"><TextBlock Classes="muted" Text="{l:T m_errors}" /><TextBlock Classes="num" x:Name="MErrors" Text="0" /></StackPanel>
+                  <StackPanel Grid.Column="5"><TextBlock Classes="muted" Text="{l:T m_speed}" /><TextBlock Classes="num" x:Name="MSpeed" Text="0" /></StackPanel>
+                </Grid>
+                <TextBlock x:Name="TrStatus" Classes="muted" />
+                <TextBox x:Name="TrLog" Classes="log" Height="180" AcceptsReturn="True" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Button Classes="link" x:Name="TrOpenLogs" Content="{l:T open_logs}" />
+                  <TextBlock Classes="muted" Text="{l:T log_hint}" VerticalAlignment="Center" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- ================= TAB 2: LOGQUERY ================= -->
+      <TabItem Header="{l:T tab_logquery}">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+          <Grid Grid.Row="0" ColumnDefinitions="*,*,*">
+            <Border Classes="card" Grid.Column="0" Margin="0,0,6,0">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="title" Text="{l:T lq_roots}" />
+                <TextBox x:Name="LqRoots" AcceptsReturn="True" Height="70" />
+                <Button Classes="link" x:Name="LqAddRoot" Content="{l:T add_folder}" HorizontalAlignment="Left" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{l:T lq_by}" VerticalAlignment="Center" />
+                  <ComboBox x:Name="LqScope" Width="260" />
+                </StackPanel>
+                <TextBlock x:Name="LqNamesLabel" Classes="muted" />
+                <TextBox x:Name="LqNames" AcceptsReturn="True" Height="60" />
+                <TextBlock x:Name="LqHint" Classes="muted" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Grid.Column="1" Margin="6,0">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="title" Text="{l:T lq_keys}" />
+                <TextBox x:Name="LqKeys" AcceptsReturn="True" Height="110" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Button Classes="link" x:Name="LqLoadKeys" Content="{l:T load_file}" />
+                  <TextBlock x:Name="LqKeysCount" Classes="muted" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{l:T lq_match}" VerticalAlignment="Center" />
+                  <ComboBox x:Name="LqMatch" Width="150" />
+                </StackPanel>
+                <TextBlock Classes="muted" Text="{l:T lq_column}" />
+                <TextBox x:Name="LqColumn" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Grid.Column="2" Margin="6,0,0,0">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="title" Text="{l:T lq_date}" />
+                <CheckBox x:Name="LqUseDate" Content="{l:T by_date}" />
+                <ComboBox x:Name="LqDateField" Width="150" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <CalendarDatePicker x:Name="LqFrom" Width="130" />
+                  <TextBlock Text="–" VerticalAlignment="Center" />
+                  <CalendarDatePicker x:Name="LqTo" Width="130" />
+                </StackPanel>
+                <TextBlock Classes="muted" Text="{l:T lq_exts}" />
+                <TextBox x:Name="LqExts" Text=".csv .txt .xlsx .xls .log" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                  <Button Grid.Column="0" Classes="primary" x:Name="LqRun" Content="{l:T lq_search}" HorizontalAlignment="Stretch" />
+                  <Button Grid.Column="1" Classes="danger" x:Name="LqStop" Content="{l:T stop}" IsEnabled="False" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Border Classes="card" Grid.Row="1" Padding="0" Margin="0,10">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock x:Name="LqStatus" Classes="muted" Margin="12,8" TextWrapping="Wrap" />
+              <DataGrid Grid.Row="1" x:Name="LqGrid" IsReadOnly="True" AutoGenerateColumns="False"
+                        GridLinesVisibility="Horizontal" CanUserResizeColumns="True" BorderThickness="0" />
+            </Grid>
+          </Border>
+
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+            <Button x:Name="LqXlsx" Content="{l:T lq_export_xlsx}" IsEnabled="False" />
+            <Button x:Name="LqCsv" Content="{l:T lq_export_csv}" IsEnabled="False" />
+            <CheckBox x:Name="LqMeta" Content="{l:T lq_meta}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

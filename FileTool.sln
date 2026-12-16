@@ -11,6 +11,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A642B14A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileTool.Tests", "tests\FileTool.Tests\FileTool.Tests.csproj", "{DB087D74-D8B4-4FBC-BAB5-BB122F4A02D1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileTool.App", "src\FileTool.App\FileTool.App.csproj", "{E3AB5726-3125-4C19-B62D-BCC673C99E30}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,9 +30,14 @@ Global
 		{DB087D74-D8B4-4FBC-BAB5-BB122F4A02D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DB087D74-D8B4-4FBC-BAB5-BB122F4A02D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DB087D74-D8B4-4FBC-BAB5-BB122F4A02D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3AB5726-3125-4C19-B62D-BCC673C99E30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3AB5726-3125-4C19-B62D-BCC673C99E30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3AB5726-3125-4C19-B62D-BCC673C99E30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3AB5726-3125-4C19-B62D-BCC673C99E30}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{7805FE0B-B87C-41C8-BB00-8B15CB73B726} = {34631358-E3BC-4EB5-8560-BFD11C7EA313}
 		{DB087D74-D8B4-4FBC-BAB5-BB122F4A02D1} = {A642B14A-0DD7-41DC-9CC7-A4C36143BAFA}
+		{E3AB5726-3125-4C19-B62D-BCC673C99E30} = {34631358-E3BC-4EB5-8560-BFD11C7EA313}
 	EndGlobalSection
 EndGlobal

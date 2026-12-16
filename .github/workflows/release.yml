@@ -1,0 +1,32 @@
+# Chỉ chạy khi đẩy tag phiên bản (vd: git tag v1.0.0 && git push origin v1.0.0) để tiết kiệm phút Actions.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [win-x64, osx-arm64, osx-x64, linux-x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet test -c Release
+        if: matrix.rid == 'linux-x64'
+      - name: Publish
+        run: >
+          dotnet publish src/FileTool.App -c Release -r ${{ matrix.rid }}
+          --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none -o out/FileTool-${{ matrix.rid }}
+      - name: Zip
+        run: |
+          cp README.md LICENSE out/FileTool-${{ matrix.rid }}/
+          cd out && zip -r ../FileTool-${{ github.ref_name }}-${{ matrix.rid }}.zip FileTool-${{ matrix.rid }}
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: FileTool-*.zip
+          generate_release_notes: true
