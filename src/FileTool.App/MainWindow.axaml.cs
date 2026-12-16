@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using FileTool.Core;
 
 namespace FileTool.App;
@@ -234,6 +235,7 @@ public partial class MainWindow : Window
             if (t.Length > 60000) { t = t[^40000..]; _logBuf.Clear().Append(t); }
             TrLog.Text = t;
             TrLog.CaretIndex = t.Length;
+            Dispatcher.UIThread.Post(() => TrLog.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault()?.ScrollToEnd(), DispatcherPriority.Background);
         }
     }
 

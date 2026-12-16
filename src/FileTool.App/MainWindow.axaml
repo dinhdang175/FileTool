@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:FileTool.App"
         x:Class="FileTool.App.MainWindow"
-        Title="FileTool" Width="1080" Height="780" MinWidth="900" MinHeight="620"
+        Title="FileTool" Width="1080" Height="840" MinWidth="900" MinHeight="720"
         WindowStartupLocation="CenterScreen">
   <DockPanel>
     <!-- Header -->
@@ -20,13 +20,12 @@
     <TabControl Margin="12">
       <!-- ================= TAB 1: TRANSFER ================= -->
       <TabItem Header="{l:T tab_transfer}">
-        <ScrollViewer>
-          <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" Margin="0,8,0,0">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,*" Margin="0,8,0,0">
             <Border Classes="card" Grid.Column="0" Margin="0,0,6,10">
               <StackPanel Spacing="6">
                 <TextBlock Classes="step" Text="{l:T step1}" />
                 <TextBlock Classes="title" Text="{l:T src_folders}" />
-                <TextBox x:Name="TrSources" AcceptsReturn="True" Height="92" />
+                <TextBox x:Name="TrSources" AcceptsReturn="True" Height="64" />
                 <Button Classes="link" x:Name="TrAddSrc" Content="{l:T add_folder}" HorizontalAlignment="Left" />
                 <StackPanel Orientation="Horizontal" Spacing="12">
                   <TextBlock Text="{l:T find}" VerticalAlignment="Center" />
@@ -51,7 +50,7 @@
                   <NumericUpDown x:Name="TrIdLen" Width="110" Minimum="0" Maximum="200" Value="0" FormatString="0" />
                 </StackPanel>
                 <TextBlock Classes="muted" Text="{l:T names_list}" />
-                <TextBox x:Name="TrNames" AcceptsReturn="True" Height="70" />
+                <TextBox x:Name="TrNames" AcceptsReturn="True" Height="56" />
                 <StackPanel Orientation="Horizontal" Spacing="10">
                   <Button Classes="link" x:Name="TrLoadList" Content="{l:T load_file}" />
                   <TextBlock x:Name="TrNamesCount" Classes="muted" VerticalAlignment="Center" />
@@ -95,7 +94,7 @@
             </Border>
 
             <Border Classes="card" Grid.Row="2" Grid.ColumnSpan="2">
-              <StackPanel Spacing="8">
+              <Grid RowDefinitions="Auto,Auto,*,Auto">
                 <Grid ColumnDefinitions="*,*,*,*,*,*">
                   <StackPanel Grid.Column="0"><TextBlock Classes="muted" Text="{l:T m_scanned}" /><TextBlock Classes="num" x:Name="MScanned" Text="0" /></StackPanel>
                   <StackPanel Grid.Column="1"><TextBlock Classes="muted" Text="{l:T m_matched}" /><TextBlock Classes="num" x:Name="MMatched" Text="0" /></StackPanel>
@@ -104,16 +103,15 @@
                   <StackPanel Grid.Column="4"><TextBlock Classes="muted" Text="{l:T m_errors}" /><TextBlock Classes="num" x:Name="MErrors" Text="0" /></StackPanel>
                   <StackPanel Grid.Column="5"><TextBlock Classes="muted" Text="{l:T m_speed}" /><TextBlock Classes="num" x:Name="MSpeed" Text="0" /></StackPanel>
                 </Grid>
-                <TextBlock x:Name="TrStatus" Classes="muted" />
-                <TextBox x:Name="TrLog" Classes="log" Height="180" AcceptsReturn="True" />
-                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Grid.Row="1" x:Name="TrStatus" Classes="muted" Margin="0,6" />
+                <TextBox Grid.Row="2" x:Name="TrLog" Classes="log" MinHeight="100" AcceptsReturn="True" />
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
                   <Button Classes="link" x:Name="TrOpenLogs" Content="{l:T open_logs}" />
                   <TextBlock Classes="muted" Text="{l:T log_hint}" VerticalAlignment="Center" />
                 </StackPanel>
-              </StackPanel>
+              </Grid>
             </Border>
-          </Grid>
-        </ScrollViewer>
+        </Grid>
       </TabItem>
 
       <!-- ================= TAB 2: LOGQUERY ================= -->

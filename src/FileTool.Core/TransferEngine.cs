@@ -68,7 +68,7 @@ public sealed class TransferEngine
     private void Push(string line)
     {
         _recent.Enqueue((Interlocked.Increment(ref _seq), line));
-        while (_recent.Count > 400) _recent.TryDequeue(out _);
+        while (_recent.Count > 3000) _recent.TryDequeue(out _);
     }
 
     private readonly record struct Item(bool IsDir, string Src, string Dst, long Size);
