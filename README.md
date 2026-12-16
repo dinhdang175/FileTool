@@ -17,6 +17,16 @@ Vào [Releases](../../releases), tải file zip theo hệ điều hành, giải 
 | macOS | Chuột phải `FileTool` → **Open**; nếu bị chặn: `xattr -d com.apple.quarantine FileTool` |
 | Linux | `chmod +x FileTool`; cần môi trường desktop X11/Wayland |
 
+## Dữ liệu demo để thử
+Tạo vài trăm nghìn file (folder lồng nhau, nhiều đuôi, ngày khác nhau, có csv/xlsx) rồi thử ngay:
+```
+dotnet run --project tools/DemoData -c Release -- D:\FileTool_Demo 300000
+```
+Thư mục demo có `Production/LINE_x/Station_FCT_<ngày>/Batch_xx/...`, `Photos`, `Docs`, và 2 file danh sách: `demo_sn_list.txt` (SN thật + vài SN không tồn tại, dùng cho LogQuery), `demo_folder_names.txt`. Gợi ý thử:
+- Tab Tìm & Copy: nguồn = thư mục demo, Tìm = Cả hai, tên chứa `Station_FCT` và `FCT`, lọc theo ngày, Copy sang thư mục khác.
+- Tab LogQuery: thư mục gốc = `<demo>/Production`, Tìm theo Folder, tên `Station_FCT`, nạp `demo_sn_list.txt`.
+(300.000 file chiếm khoảng 1–1,5 GB ổ đĩa.)
+
 ## Tự sửa giao diện / build
 Cần [.NET 8 SDK](https://dotnet.microsoft.com/download).
 ```
