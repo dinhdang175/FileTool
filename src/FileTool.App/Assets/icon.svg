@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11899B"/><stop offset="1" stop-color="#0B3C4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <!-- 1. Dán (clipboard), lớp sau cùng -->
+  <g transform="translate(120 150)">
+    <rect x="0" y="60" width="440" height="560" rx="56" fill="#E6EEF0"/>
+    <rect x="130" y="10" width="180" height="110" rx="36" fill="#BFD3D8" stroke="#0B3C4A" stroke-width="14"/>
+    <circle cx="220" cy="50" r="18" fill="#0B3C4A"/>
+    <rect x="60" y="190" width="320" height="26" rx="13" fill="#9DB8BF"/>
+    <rect x="60" y="250" width="240" height="26" rx="13" fill="#9DB8BF"/>
+  </g>
+  <!-- 2. Sao chép (hai tờ chồng nhau), lớp giữa -->
+  <g transform="translate(330 420)">
+    <rect x="0" y="0" width="300" height="380" rx="40" fill="#BFD3D8" stroke="#0B3C4A" stroke-width="14"/>
+    <rect x="70" y="70" width="300" height="380" rx="40" fill="#FFFFFF" stroke="#0B3C4A" stroke-width="14"/>
+    <rect x="125" y="150" width="190" height="24" rx="12" fill="#11899B"/>
+    <rect x="125" y="210" width="130" height="24" rx="12" fill="#11899B"/>
+  </g>
+  <!-- 3. Cắt (kéo), phía trên bên phải -->
+  <g transform="translate(790 270) rotate(18) scale(0.62)" stroke-linecap="round" fill="none">
+    <g stroke="#0B3C4A" stroke-width="64"><line x1="-75" y1="-260" x2="55" y2="170"/><line x1="75" y1="-260" x2="-55" y2="170"/>
+      <circle cx="62" cy="228" r="56" stroke-width="64"/><circle cx="-62" cy="228" r="56" stroke-width="64"/></g>
+    <g stroke="#F5B93A" stroke-width="36"><line x1="-75" y1="-260" x2="55" y2="170"/><circle cx="62" cy="228" r="56" stroke-width="34"/></g>
+    <g stroke="#FFD36B" stroke-width="36"><line x1="75" y1="-260" x2="-55" y2="170"/><circle cx="-62" cy="228" r="56" stroke-width="34"/></g>
+    <circle cx="0" cy="-10" r="20" fill="#0B3C4A" stroke="none"/>
+  </g>
+  <!-- 4. Tìm kiếm (kính lúp), lớp trên cùng, góc dưới phải -->
+  <g transform="translate(560 540)">
+    <circle cx="170" cy="170" r="150" fill="#11899B" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="44"/>
+    <line x1="290" y1="290" x2="400" y2="400" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round"/>
+    <circle cx="170" cy="170" r="150" fill="none" stroke="#0B3C4A" stroke-width="6" stroke-opacity="0.35"/>
+  </g>
+</svg>
